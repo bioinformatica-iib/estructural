@@ -1,0 +1,15 @@
+{#-
+  Nube de tags para docs/tags.md, con el marcador
+    <!-- material/tags { layout: cloud, toc: false } -->
+  Zensical llama a esta plantilla una vez por tag. Genera un chip que lleva a
+  la sección del tag en la lista de abajo, con la cantidad de páginas
+  (estilos en docs/stylesheets/extra.css, clase .nube). Ver HOWTO/TAGS.md.
+-#}
+{%- set ns = namespace(n = listing.mappings | length) -%}
+{%- for child in listing -%}
+  {%- set ns.n = ns.n + child.mappings | length -%}
+{%- endfor -%}
+<a class="md-tag nube-tag" href="#{{ listing.tag.slug }}"
+   style="--n: {{ ns.n }}"
+   title="{{ ns.n }} página{{ 's' if ns.n != 1 }}">
+  {{- listing.tag.name }}<small>{{ ns.n }}</small></a>

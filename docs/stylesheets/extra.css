@@ -1,51 +1,181 @@
-.red_text {
-  color: #d52a2a;
+/* Saira para títulos de la portada y fotos (theme.font solo carga text y
+   code) */
+@import url('https://fonts.googleapis.com/css2?family=Saira:wght@600;700&display=swap');
+
+/* clases de color para íconos/texto (cronograma, TPs). Los valores (--c-*)
+   vienen de la paleta del año: stylesheets/paletas/ */
+.red_text    { color: var(--c-red); }
+.orange_text { color: var(--c-orange); }
+.blue_text   { color: var(--c-blue); }
+.green_text  { color: var(--c-green); }
+
+/* Tags del front matter: Zensical los muestra al pie de cada página como
+   links a la pestaña Temas (docs/tags.md). Ver HOWTO/TAGS.md */
+
+/* Zensical no trae los alias de admonitions de Material (attention, hint,
+   ...):
+   se mostraban como "note". Les damos el ícono del tipo equivalente; el color
+   lo pone la paleta del año (stylesheets/paletas/). */
+.md-typeset :is(.attention, .caution)
+  > :is(.admonition-title, summary)::before {
+  -webkit-mask-image: var(--md-admonition-icon--warning);
+          mask-image: var(--md-admonition-icon--warning);
+}
+.md-typeset :is(.hint, .important, .idea)
+  > :is(.admonition-title, summary)::before {
+  -webkit-mask-image: var(--md-admonition-icon--tip);
+          mask-image: var(--md-admonition-icon--tip);
+}
+.md-typeset :is(.done, .check) > :is(.admonition-title, summary)::before {
+  -webkit-mask-image: var(--md-admonition-icon--success);
+          mask-image: var(--md-admonition-icon--success);
+}
+.md-typeset :is(.help, .faq) > :is(.admonition-title, summary)::before {
+  -webkit-mask-image: var(--md-admonition-icon--question);
+          mask-image: var(--md-admonition-icon--question);
+}
+.md-typeset :is(.error, .fail, .missing)
+  > :is(.admonition-title, summary)::before {
+  -webkit-mask-image: var(--md-admonition-icon--danger);
+          mask-image: var(--md-admonition-icon--danger);
+}
+.md-typeset .cite > :is(.admonition-title, summary)::before {
+  -webkit-mask-image: var(--md-admonition-icon--quote);
+          mask-image: var(--md-admonition-icon--quote);
 }
 
-.green_text {
-  color: #1c7d4d;
+/* Zensical reserva siempre el espacio de la scrollbar (scrollbar-gutter:
+   stable): en páginas cortas quedaba una franja vacía a la derecha del
+   header y del footer. Volvemos al comportamiento de Material for MkDocs. */
+html {
+  scrollbar-gutter: auto;
 }
 
-.center {
+/* --- portada (docs/index.md) -------------------------------------------
+   Texto a la izquierda, imagen a la derecha; una columna en pantallas
+   chicas. Ver HOWTO/PORTADA.md.
+   Los colores salen del tema / paleta del año (stylesheets/paletas/). */
+.inicio-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  margin: 1.5rem 0 2rem;
+}
+.md-typeset .inicio-codigo {
+  margin: 0;
+  font-family: var(--md-code-font-family);
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--md-typeset-a-color);
+}
+.md-typeset .inicio-texto h1 {
+  margin: .2em 0 .6em;
+  font-family: "Saira", var(--md-text-font-family), sans-serif;
+  font-size: 2.6em;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--md-default-fg-color);
+}
+/* Markdown envuelve los chips en un <p>: el flex va en ese <p> para que al
+   pasar a otra línea no se superpongan */
+.inicio-chips,
+.md-typeset .inicio-chips > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0;
+}
+.inicio-chips {
+  margin-bottom: 1.6rem;
+}
+.md-typeset .inicio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  padding: .3em .9em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--md-primary-fg-color) 30%, transparent);
+  color: var(--md-default-fg-color);
+  font-size: .9em;
+  font-weight: 600;
+}
+.md-typeset .inicio-texto .md-button {
+  margin: 0 .5rem .5rem 0;
+}
+.md-typeset .inicio-logo {
+  display: block;
+  width: 12rem;
+  margin-top: 1.6rem;
+}
+
+.md-typeset .inicio-imagen p {
+  margin: 0;
+}
+.md-typeset img.inicio-campus {
+  display: block;
+  width: 100%;
+  border-radius: 1rem;
+  box-shadow: var(--md-shadow-z2);
+}
+@media screen and (max-width: 45em) {
+  .inicio-hero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .md-typeset .inicio-texto h1 {
+    font-size: 2em;
+  }
+}
+
+/* --- fotos de personas (docentes) ----------------------------------------
+   foto cuadrada >= 400px:
+     ![Nombre](../img/docentes/apellido.jpg){ .foto .off-glb }
+   provisorio, sin foto:
+     <span class="foto foto-iniciales">NA</span>
+   Ver HOWTO/DOCENTES.md */
+.md-typeset .foto {
+  display: block;
+  width: 7rem;
+  height: 7rem;
+  margin: .4rem auto 1rem;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 .2rem var(--md-primary-fg-color);
+}
+.md-typeset .foto-iniciales {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--md-primary-fg-color) 30%, transparent);
+  color: var(--md-default-fg-color);
+  font-family: "Saira", var(--md-text-font-family), sans-serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+}
+/* auto-fill: una persona sola no ocupa todo el ancho */
+.md-typeset .grid.cards.docentes {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+}
+.md-typeset .grid.cards.docentes > ul > li {
   text-align: center;
 }
 
-:root {
-  --md-admonition-icon--lightbulb: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc.--><path d="M112.1 454.3c0 6.297 1.816 12.44 5.284 17.69l17.14 25.69c5.25 7.875 17.17 14.28 26.64 14.28h61.67c9.438 0 21.36-6.401 26.61-14.28l17.08-25.68c2.938-4.438 5.348-12.37 5.348-17.7l.128-39.2H112l.1 39.2zM191.4.013C89.44.326 16 82.97 16 175.1c0 44.38 16.44 84.84 43.56 115.8 16.53 18.84 42.34 58.23 52.22 91.45.031.25.094.517.125.782h160.2c.031-.265.094-.516.125-.782 9.875-33.22 35.69-72.61 52.22-91.45C351.6 260.8 368 220.4 368 175.1 368 78.61 288.9-.284 191.4.013zm.6 95.997c-44.13 0-80 35.89-80 79.1 0 9.69-7.2 16.89-16 16.89s-16-7.2-16-16c0-61.76 50.25-111.1 112-111.1 8.844 0 16 7.159 16 16s-7.2 15.11-16 15.11z"/></svg>')
+/* Temas (docs/tags.md): nube de tags arriba de la lista. Cada chip la
+   genera overrides/fragments/tags/cloud/listing.html, con el tamaño según
+   la cantidad de páginas (--n, de 1 a 6+) */
+.md-typeset .nube {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4rem .5rem;
+  margin: 1rem 0 2rem;
 }
-.md-typeset .admonition.idea,
-.md-typeset details.idea {
-  border-color: rgb(43, 155, 70);
+.md-typeset .nube .nube-tag {
+  margin: 0;
+  font-size: calc(.65rem + min(var(--n), 6) * .09rem);
 }
-.md-typeset .idea > .admonition-title,
-.md-typeset .idea > summary {
-  background-color: rgba(43, 155, 70, 0.1);
-}
-.md-typeset .idea > .admonition-title::before,
-.md-typeset .idea > summary::before {
-  background-color: rgb(43, 155, 70);
-  -webkit-mask-image: var(--md-admonition-icon--lightbulb);
-          mask-image: var(--md-admonition-icon--lightbulb);
-}
-
-
-@font-face {
-  font-family: 'Saira', sans-serif;
-  @import url('https://fonts.googleapis.com/css2?family=Saira&display=swap');
-}
-
-@font-face {
-  font-family: 'Cabin', sans-serif;
-  @import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,700;1,400&display=swap');
-}
-
-.md-typeset h1, h2, h3, h4, h5, h6 {
-  font-family: 'Saira';
-}
-
-
-/* Zensical muestra los tags del front matter como etiquetas arriba de cada
-   página; las ocultamos para que el sitio se vea como antes (DECISIONS C12) */
-.md-tags {
-  display: none;
+.md-typeset .nube .nube-tag small {
+  opacity: .6;
+  margin-left: .2em;
 }

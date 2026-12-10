@@ -1,0 +1,160 @@
+/* =======================================================================
+   Paleta 2026 — Aqua Splash (Pantone 14-4812 TCX)
+   Se activa desde mkdocs.yml (extra_css) junto con primary/accent: custom.
+   Para un año nuevo: copiar este archivo, cambiar la CAPA 1 (y la CAPA 2 si
+   cambian los roles) y cambiar la línea en mkdocs.yml. Ver HOWTO/PALETA.md
+   ======================================================================= */
+
+/* --- CAPA 1: colores de la paleta (lo único que cambia cada año) ------ */
+:root {
+  --pantone-anio:     #83ced0; /* Aqua Splash 14-4812 (color del año) */
+  --pantone-tiger:    #987c61; /* Tiger's Eye 17-1038 */
+  --pantone-sudan:    #ad6c29; /* Sudan Brown 18-1160 */
+  --pantone-spice:    #bb5b40; /* Spice Route 17-1345 */
+  --pantone-tibet:    #782b39; /* Tibetan Red 19-1934 */
+  --pantone-gray:     #c8c4c1; /* Temple Gray 13-0005 */
+  --pantone-belize:   #2a6c98; /* Sea of Belize 18-4037 */
+  --pantone-palm:     #b0af60; /* Palm 15-0535 */
+
+  /* derivados (ajustados para contraste WCAG; ver HOWTO/PALETA.md) */
+  --pantone-anio-ink:     #143d4f; /* texto sobre el color del año: 6.5:1 */
+  --pantone-anio-tint:    #b9e3e4;
+  /* palm para texto/íconos sobre blanco: 4.5:1 */
+  --pantone-palm-dark:    #7a7a2e;
+  --pantone-gray-dark:    #7d7874;
+  --pantone-gray-tint:    #f4f2f1;
+  --pantone-belize-light: #6fa8d6;
+  --pantone-spice-light:  #e08a6e;
+  --pantone-tiger-light:  #c2a585;
+  --pantone-sudan-light:  #d39a5c;
+  --pantone-tibet-light:  #d9708a;
+}
+
+/* --- CAPA 2: roles (header = color del año) --------------------------- */
+
+/* primary: header, tabs, barra de búsqueda (iguales en claro y oscuro) */
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color:        var(--pantone-anio);
+  --md-primary-fg-color--light: var(--pantone-anio-tint);
+  --md-primary-fg-color--dark:  var(--pantone-belize);
+  --md-primary-bg-color:        var(--pantone-anio-ink);
+  --md-primary-bg-color--light: #143d4fb3;
+}
+
+/* accent: hover, foco, scrollbar */
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color:              var(--pantone-tibet);
+  --md-accent-fg-color--transparent: #782b391a;
+  --md-accent-bg-color:              #ffffff;
+  --md-accent-bg-color--light:       #ffffffb3;
+}
+
+/* modo claro */
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color:   var(--pantone-belize);
+  --md-code-bg-color:     var(--pantone-gray-tint);
+  --md-typeset-mark-color: #b0af6059;
+  --md-footer-bg-color:        var(--pantone-tibet);
+  --md-footer-bg-color--dark:  var(--pantone-tibet);
+  --md-footer-fg-color:          #ffffff;
+  --md-footer-fg-color--light:   var(--pantone-gray);
+  --md-footer-fg-color--lighter: #c8c4c1b3;
+}
+
+/* modo oscuro (slate): fondo teñido hacia el aqua/belize */
+[data-md-color-scheme="slate"] {
+  --md-hue: 195;
+  --md-typeset-a-color:   var(--pantone-anio);
+  --md-typeset-mark-color: #b0af6040;
+  --md-footer-bg-color:        var(--pantone-tibet);
+  --md-footer-bg-color--dark:  var(--pantone-tibet);
+  --md-footer-fg-color:          #ffffff;
+  --md-footer-fg-color--light:   var(--pantone-gray);
+  --md-footer-fg-color--lighter: #c8c4c1b3;
+}
+[data-md-color-scheme="slate"][data-md-color-accent="custom"] {
+  --md-accent-fg-color:              var(--pantone-spice-light);
+  --md-accent-fg-color--transparent: #e08a6e1a;
+  --md-accent-bg-color:              #1e2129;
+}
+
+/* clases de color (.blue_text, ... en extra.css) y checkboxes [x] */
+:root {
+  --c-blue:   var(--pantone-belize);     /* teóricas */
+  --c-green:  var(--pantone-palm-dark);  /* prácticas, True */
+  --c-orange: var(--pantone-sudan);      /* avisos (solo íconos) */
+  --c-red:    var(--pantone-tibet);      /* exámenes, False */
+  --c-check:  var(--pantone-palm-dark);
+}
+[data-md-color-scheme="slate"] {
+  --c-blue:   var(--pantone-belize-light);
+  --c-green:  var(--pantone-palm);
+  --c-orange: var(--pantone-sudan-light);
+  --c-red:    var(--pantone-tibet-light);
+  --c-check:  var(--pantone-palm);
+}
+.md-typeset [type="checkbox"]:checked + .task-list-indicator::before {
+  background-color: var(--c-check);
+}
+
+/* botones: el tema usa el color primary como texto (aqua sobre blanco no
+   se lee) */
+/* (solo en reposo: en hover/foco el tema rellena con el accent y usa
+   --md-accent-bg-color para el texto) */
+.md-typeset .md-button:not(.md-button--primary):not(:hover, :focus) {
+  color: var(--md-typeset-a-color);
+}
+
+/* --- admonitions / call-outs: cada tipo con un color de la paleta ----- */
+:root {
+  --adm-note:    var(--pantone-belize);
+  --adm-tip:     var(--pantone-palm-dark);
+  --adm-example: var(--pantone-tiger);
+  --adm-warning: var(--pantone-sudan);
+  --adm-danger:  var(--pantone-tibet);
+  --adm-quote:   var(--pantone-gray-dark);
+}
+[data-md-color-scheme="slate"] {
+  --adm-note:    var(--pantone-belize-light);
+  --adm-tip:     var(--pantone-palm);
+  --adm-example: var(--pantone-tiger-light);
+  --adm-warning: var(--pantone-sudan-light);
+  --adm-danger:  var(--pantone-tibet-light);
+  --adm-quote:   var(--pantone-gray);
+}
+
+/* tipo -> color (incluye los alias de Material, que el CSS de Zensical no
+   estiliza) */
+.md-typeset :is(.admonition, details) { --adm: var(--adm-note); }
+.md-typeset :is(.admonition, details)
+  :is(.tip, .success, .hint, .important, .idea, .done, .check) {
+  --adm: var(--adm-tip); }
+.md-typeset :is(.admonition, details):is(.question, .help, .faq, .example) {
+  --adm: var(--adm-example); }
+.md-typeset :is(.admonition, details):is(.warning, .attention, .caution) {
+  --adm: var(--adm-warning); }
+.md-typeset :is(.admonition, details)
+  :is(.danger, .error, .failure, .fail, .missing, .bug) {
+  --adm: var(--adm-danger); }
+.md-typeset :is(.admonition, details):is(.quote, .cite) {
+  --adm: var(--adm-quote); }
+
+/* pintar (especificidad igual a la del tema y cargado después, así que
+   gana) */
+.md-typeset :is(.admonition, details)[class] {
+  border-color: var(--adm);
+}
+.md-typeset :is(.admonition, details)[class]:focus-within {
+  box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--adm) 10%, transparent);
+}
+.md-typeset :is(.admonition, details) > :is(.admonition-title, summary) {
+  background-color: color-mix(in srgb, var(--adm) 10%, transparent);
+}
+.md-typeset :is(.admonition, details)
+  > :is(.admonition-title, summary)::before {
+  background-color: var(--adm);
+}
+.md-typeset :is(.admonition, details)
+  > :is(.admonition-title, summary)::after {
+  color: var(--adm);
+}

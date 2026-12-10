@@ -6,3 +6,6 @@ token
 # uv
 .venv/
 .cache/
+
+# Python
+__pycache__/

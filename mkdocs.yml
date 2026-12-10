@@ -18,6 +18,7 @@ theme:
   logo: 'img/logo-unsam-negro.png'  # este logo es el que aparece al lado del nombre del curso
   favicon: img/logo-unsam-negro.png # este logo es el que aparece en la pestaña del chrome
   name: material
+  custom_dir: overrides # plantillas propias (nube de tags en Temas)
   variant: classic # Zensical: mantiene el aspecto de Material for MkDocs
   font: 
     text: Cabin
@@ -39,19 +40,31 @@ theme:
     - toc.follow
     - navigation.expand
     
-  palette: 
-    - scheme: default
-      primary: blue
-      accent: blue
+  # paleta del año: los colores están en docs/stylesheets/paletas/
+  # ver HOWTO/PALETA.md
+  # modo automático: sigue la preferencia del sistema para dark/light
+  # el botón alterna auto -> claro -> oscuro
+  palette:
+    - media: "(prefers-color-scheme)"
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/toggle-switch 
-        name: Cambiar a modo oscuro
-    - scheme: slate 
-      primary: blue
-      accent: blue
-      toggle: 
-        icon: material/toggle-switch-off-outline
+        icon: material/brightness-auto
         name: Cambiar a modo claro
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Cambiar a modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Usar preferencia del sistema
 
 # plugins
 plugins:
@@ -64,8 +77,10 @@ plugins:
       caption_position: bottom
 
   #- git-revision-date
-  #- tags:
-      #tags_file: tags.md # En particular no me parecieron útiles
+  # tags libres: cada página pone los que quiera (ver HOWTO/TAGS.md)
+  # índice en docs/tags.md (pestaña "Temas");
+  # revisar duplicados con scripts/tags_report.py
+  - tags
 
 # markdown extensions
 markdown_extensions:
@@ -120,7 +135,11 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 extra_css:
+  # paleta del año: cambiar esta línea (ver HOWTO/PALETA.md)
+  - stylesheets/paletas/2026-aqua-splash.css
   - stylesheets/extra.css
+  # estilos propios del sitio (no son parte del kit)
+  - stylesheets/sitio.css
 
 # Esto organiza lo que es la navegación. El nivel más alto (Inicio, Acerca de, etc) va a ser una pestaña en la barra de navegación
 # No hay dropdowns pero aparece en una navigation bar al costado que se puede o no integrar con la tabla de contenidos (comentando o descomentando toc.integrate en theme --> features -toc.integrate). 
@@ -159,6 +178,7 @@ nav:
     - Evaluacion: 'evaluacion.md'
     #- Instructivos: instructivos.md
     - Como llegar: 'como_llegar/index.md'
+    - Temas: tags.md
 
 # copyright
 # --- editar y ajustar de acuerdo al curso
